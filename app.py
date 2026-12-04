@@ -55,6 +55,12 @@ NUM_COLS = ["age_of_bridge", "traffic_volume"]
 
 CAT_COLS = ["material_type", "maintenance_level"]
 
+MATERIAL_OPTIONS = [
+    "Concrete",
+    "Steel",
+    "Wood",
+]
+
 LABEL_MAP = {
     0: "Poor",
     1: "Good",
@@ -115,12 +121,7 @@ def load_feature_metadata(path: Path):
                 "default": 15000.0,
             },
 
-            "material_type": [
-                "Concrete",
-                "Steel",
-                "Wood",
-                "Composite",
-            ],
+            "material_type": MATERIAL_OPTIONS.copy(),
 
             "maintenance_level": MAINTENANCE_OPTIONS,
         }
@@ -142,6 +143,10 @@ def load_feature_metadata(path: Path):
 
             # Updated maintenance dropdown options
             meta[col] = MAINTENANCE_OPTIONS.copy()
+
+        elif col == "material_type":
+
+            meta[col] = MATERIAL_OPTIONS.copy()
 
         else:
             meta[col] = sorted(
@@ -250,6 +255,10 @@ def main():
                 material = st.selectbox(
                     "Material Type",
                     options=feature_meta["material_type"],
+                    help=(
+                        "The current training data includes Concrete and Steel "
+                        "only. Predictions for Wood may be unreliable."
+                    ),
                 )
 
                 # UPDATED MAINTENANCE DROPDOWN

@@ -134,10 +134,14 @@ The raw dataset is stored at `data/raw/bridge_data.csv`.
 | `maintenance_level` | Categorical | Maintenance frequency or level |
 | `bridge_condition` | Binary | `0 = Poor`, `1 = Good` |
 
-Required categorical values for the Streamlit dashboard are:
+Material options in the Streamlit dashboard are:
 
-- **Material:** `Concrete`, `Steel`, `Wood`, `Composite`
+- **Material:** `Concrete`, `Steel`, `Wood`
 - **Maintenance:** `No Maintenance`, `Biannual`, `Annual`
+
+The current training data contains only `Concrete` and `Steel`. Predictions
+using `Wood` may be unreliable until examples of that material are added and
+the model is retrained.
 
 ---
 
