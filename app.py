@@ -87,7 +87,6 @@ def load_model(path: Path):
 # LOAD JSON FILES
 # ============================================================
 
-@st.cache_data
 def load_json(path: Path):
     if path.exists():
         with open(path, "r", encoding="utf-8") as f:
@@ -631,6 +630,14 @@ def main():
             )
 
             st.table(cm_df)
+        else:
+
+            st.warning(
+                "Confusion matrix unavailable. Ensure "
+                "`reports/evaluation_details.json` includes "
+                "`champion_confusion_matrix`; run "
+                "`python src/model_evaluation.py` to regenerate it."
+            )
 
     # ========================================================
     # TAB 3: PRODUCTION DATA DRIFT MONITORING
