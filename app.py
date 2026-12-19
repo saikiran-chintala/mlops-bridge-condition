@@ -55,10 +55,9 @@ NUM_COLS = ["age_of_bridge", "traffic_volume"]
 
 CAT_COLS = ["material_type", "maintenance_level"]
 
-MATERIAL_OPTIONS = [
+FALLBACK_MATERIAL_OPTIONS = [
     "Concrete",
     "Steel",
-    "Wood",
 ]
 
 LABEL_MAP = {
@@ -66,11 +65,10 @@ LABEL_MAP = {
     1: "Good",
 }
 
-# Updated maintenance categories
-MAINTENANCE_OPTIONS = [
-    "No Maintenance",
-    "Biannual",
+FALLBACK_MAINTENANCE_OPTIONS = [
     "Annual",
+    "Bi-Annual",
+    "No-Maintainance",
 ]
 
 
@@ -120,9 +118,9 @@ def load_feature_metadata(path: Path):
                 "default": 15000.0,
             },
 
-            "material_type": MATERIAL_OPTIONS.copy(),
+            "material_type": FALLBACK_MATERIAL_OPTIONS.copy(),
 
-            "maintenance_level": MAINTENANCE_OPTIONS,
+            "maintenance_level": FALLBACK_MAINTENANCE_OPTIONS.copy(),
         }
 
     df = pd.read_csv(path)
@@ -137,20 +135,9 @@ def load_feature_metadata(path: Path):
         }
 
     for col in CAT_COLS:
-
-        if col == "maintenance_level":
-
-            # Updated maintenance dropdown options
-            meta[col] = MAINTENANCE_OPTIONS.copy()
-
-        elif col == "material_type":
-
-            meta[col] = MATERIAL_OPTIONS.copy()
-
-        else:
-            meta[col] = sorted(
-                df[col].dropna().astype(str).unique().tolist()
-            )
+        meta[col] = sorted(
+            df[col].dropna().astype(str).str.strip().unique().tolist()
+        )
 
     return meta
 
@@ -255,15 +242,14 @@ def main():
                     "Material Type",
                     options=feature_meta["material_type"],
                     help=(
-                        "The current training data includes Concrete and Steel "
-                        "only. Predictions for Wood may be unreliable."
+                        "Predictions are supported for material categories "
+                        f"seen during training: {', '.join(feature_meta['material_type'])}."
                     ),
                 )
 
-                # UPDATED MAINTENANCE DROPDOWN
                 maintenance = st.selectbox(
                     "Maintenance Level",
-                    options=MAINTENANCE_OPTIONS,
+                    options=feature_meta["maintenance_level"],
                 )
 
                 log_single = st.checkbox(
@@ -448,28 +434,24 @@ def main():
                             X_batch[c].astype(str).str.strip()
                         )
 
-                    # Validate maintenance categories
-                    invalid_maintenance = (
-                        ~X_batch["maintenance_level"].isin(
-                            MAINTENANCE_OPTIONS
-                        )
-                    )
+                    invalid_categories = {}
+                    for c in CAT_COLS:
+                        invalid = ~X_batch[c].isin(feature_meta[c])
+                        if invalid.any():
+                            invalid_categories[c] = (
+                                X_batch.loc[invalid, c]
+                                .unique()
+                                .tolist()
+                            )
 
-                    if invalid_maintenance.any():
-
-                        invalid_values = (
-                            X_batch.loc[
-                                invalid_maintenance,
-                                "maintenance_level",
-                            ]
-                            .unique()
-                            .tolist()
-                        )
-
+                    if invalid_categories:
+                        allowed_categories = {
+                            c: feature_meta[c] for c in CAT_COLS
+                        }
                         st.error(
-                            "Invalid maintenance categories found: "
-                            f"{invalid_values}. Use only: "
-                            f"{MAINTENANCE_OPTIONS}"
+                            "Unsupported categories found: "
+                            f"{invalid_categories}. Use categories seen "
+                            f"during training: {allowed_categories}"
                         )
 
                     else:

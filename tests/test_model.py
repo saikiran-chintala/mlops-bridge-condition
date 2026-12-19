@@ -90,3 +90,17 @@ def test_prediction_determinism(model, sample_categories):
     pred_1 = model.predict(sample)[0]
     pred_2 = model.predict(sample)[0]
     assert pred_1 == pred_2
+
+
+def test_prediction_form_categories_match_training_data():
+    """Prevent inference options from introducing unseen categorical values."""
+    from app import X_TRAIN_PATH, load_feature_metadata
+
+    training_data = pd.read_csv(X_TRAIN_PATH)
+    feature_metadata = load_feature_metadata(X_TRAIN_PATH)
+
+    for column in CAT_COLS:
+        trained_values = set(
+            training_data[column].dropna().astype(str).str.strip()
+        )
+        assert set(feature_metadata[column]) == trained_values\n
