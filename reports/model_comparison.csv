@@ -1,6 +1,6 @@
 Model,Size MB,Train time s,Predict ms,Train acc %,Val acc %,Gap %,Eligible,Status
-Logistic Regression,0.0034,0.0282,3.5891,84.78,84.15,0.63,Yes,eligible_but_below_accuracy_tolerance
-Decision Tree,0.0054,0.0069,3.4972,89.64,86.68,2.96,Yes,eligible_but_below_accuracy_tolerance
-Random Forest,0.3556,0.3391,95.6083,90.27,87.73,2.54,Yes,champion
-Gaussian NB,0.0036,0.0092,6.8837,86.26,85.82,0.44,Yes,eligible_but_below_accuracy_tolerance
-SVM,0.0158,0.0566,6.1332,84.78,84.35,0.43,Yes,eligible_but_below_accuracy_tolerance
+Logistic Regression,0.0036,0.0234,5.9725,82.35,82.35,-0.0,Yes,eligible_but_below_accuracy_tolerance
+Decision Tree,0.0058,0.0086,5.0929,86.13,85.71,0.42,Yes,champion
+Random Forest,0.5049,0.6853,71.0335,86.13,85.93,0.21,Yes,finalist_runner_up
+Gaussian NB,0.0036,0.0073,4.7654,80.25,79.4,0.85,Yes,eligible_but_below_accuracy_tolerance
+SVM,0.0384,0.0275,4.4919,85.08,83.2,1.88,Yes,eligible_but_below_accuracy_tolerance

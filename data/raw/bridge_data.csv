@@ -719,3 +719,7 @@ Age_of_Bridge,Traffic_Volume,Material_Type,Maintenance_Level,Bridge_Condition
 42,2134,Concrete,Annual,0
 92,778,Steel,No-Maintainance,0
 15,1391,Steel,Bi-Annual,0
+12,1800,Concrete,Annual,1
+18,2400,Steel,Bi-Annual,1
+8,1200,Concrete,Annual,1
+22,3100,Steel,Annual,1

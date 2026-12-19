@@ -10,7 +10,7 @@
 
 An end-to-end, reproducible MLOps project for predicting whether a bridge is in **Good** or **Poor** condition. The system demonstrates the complete machine-learning lifecycle: data ingestion and validation, pipeline versioning, data preprocessing, automated multi-model hyperparameter tuning, multi-criteria champion selection, quarantined test-set evaluation, MLflow tracking, containerized Streamlit serving, production inference logging, and data-drift monitoring.
 
-The current pipeline selects **Random Forest** as the champion model. It achieved approximately **87.39% test accuracy**, **68.09% F1 score**, and **80.12% macro F1 score**.
+The current pipeline selects **Decision Tree** as the champion model. With balanced class handling, it achieved **84.17% test accuracy**, **95.24% recall for Good bridges**, and **78.65% macro F1 score**.
 
 ---
 
@@ -178,21 +178,26 @@ Automated selection rules are configured in `params.yaml`:
 3. Finalists are ranked with normalized model size, training time, and prediction latency.
 4. The lowest weighted cost becomes the champion.
 
+All candidate models use balanced class weights (or equal class priors for
+Gaussian Naive Bayes) to improve recall for the minority **Good** class. This
+can also increase false-Good predictions; treat the output as a screening aid,
+not a structural safety assessment.
+
 Current normalized cost weights:
 
 - Model size: `30%`
 - Training time: `30%`
 - Prediction latency: `40%`
 
-The current champion is **Random Forest**:
+The current champion is **Decision Tree**:
 
 | Criterion | Value |
 |---|---:|
-| Validation accuracy | 87.73% |
-| Accuracy gap | 2.54 percentage points |
-| Model size | 0.3556 MB |
-| Training time | 0.3391 seconds |
-| Prediction latency | 95.6083 ms |
+| Validation accuracy | 85.71% |
+| Accuracy gap | 0.42 percentage points |
+| Model size | 0.0058 MB |
+| Training time | 0.0086 seconds |
+| Prediction latency | 5.093 ms |
 
 ### 3. Test-Set Quarantine
 
@@ -200,13 +205,13 @@ Champion selection reads only training data and cross-validation results. The un
 
 | Metric | Value |
 |---|---:|
-| Test accuracy | 87.39% |
-| Test precision | 59.26% |
-| Test recall | 80.00% |
-| Test F1 | 68.09% |
-| Macro precision | 77.46% |
-| Macro recall | 84.44% |
-| Macro F1 | 80.12% |
+| Test accuracy | 84.17% |
+| Good-class precision | 52.63% |
+| Good-class recall | 95.24% |
+| Good-class F1 | 67.80% |
+| Macro precision | 75.71% |
+| Macro recall | 88.53% |
+| Macro F1 | 78.65% |
 
 Candidate results are available in [reports/model_comparison.md](reports/model_comparison.md) and [reports/evaluation_details.json](reports/evaluation_details.json).
 

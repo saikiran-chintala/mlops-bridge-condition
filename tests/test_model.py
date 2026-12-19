@@ -39,6 +39,15 @@ def test_model_pipeline_structure(model):
     assert "Model" in step_names, "Pipeline missing 'Model' stage"
 
 
+def test_model_balances_condition_classes(model):
+    """Keep the deployed champion configured for minority-class recall."""
+    estimator = model.named_steps["Model"]
+    if hasattr(estimator, "class_weight"):
+        assert estimator.class_weight == "balanced"
+    else:
+        assert np.allclose(estimator.class_prior_, [0.5, 0.5])
+
+
 def test_single_row_inference(model, sample_categories):
     """Test inference on a single typical bridge record."""
     materials, maint = sample_categories
@@ -103,4 +112,4 @@ def test_prediction_form_categories_match_training_data():
         trained_values = set(
             training_data[column].dropna().astype(str).str.strip()
         )
-        assert set(feature_metadata[column]) == trained_values\n
+        assert set(feature_metadata[column]) == trained_values

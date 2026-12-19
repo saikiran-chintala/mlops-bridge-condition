@@ -1,78 +1,79 @@
 {
     "LogisticRegression": {
         "best_params": {
-            "scaler_type": "standard",
+            "scaler_type": "minmax",
             "penalty": "l1",
-            "C": 70.72114131472235,
-            "class_weight": null
+            "C": 0.006026889128682512
         },
-        "model_size_mb": 0.0034151077270507812,
-        "training_time_seconds": 0.02819059998728335,
-        "prediction_time_ms": 3.5890999995172024,
-        "training_accuracy_pct": 84.77801268498943,
-        "validation_accuracy_pct": 84.14557670772676,
-        "accuracy_gap_pct": 0.6324359772626735,
-        "search_time_seconds": 6.00658655166626,
+        "model_size_mb": 0.0035524368286132812,
+        "training_time_seconds": 0.023409599962178618,
+        "prediction_time_ms": 5.972483999794349,
+        "training_accuracy_pct": 82.35294117647058,
+        "validation_accuracy_pct": 82.3530701754386,
+        "accuracy_gap_pct": -0.0001289989680230974,
+        "search_time_seconds": 5.245635032653809,
         "model_path": "models/LogisticRegression.pkl",
         "eligible": true,
         "status": "eligible_but_below_accuracy_tolerance"
     },
     "DecisionTree": {
         "best_params": {
-            "scaler_type": "minmax",
+            "scaler_type": "standard",
             "criterion": "log_loss",
-            "max_depth": 14,
-            "min_samples_split": 20,
-            "min_samples_leaf": 15,
+            "max_depth": 28,
+            "min_samples_split": 14,
+            "min_samples_leaf": 17,
             "max_features": null
         },
-        "model_size_mb": 0.005351066589355469,
-        "training_time_seconds": 0.006878899992443621,
-        "prediction_time_ms": 3.49723800085485,
-        "training_accuracy_pct": 89.64059196617336,
-        "validation_accuracy_pct": 86.68085106382979,
-        "accuracy_gap_pct": 2.959740902343569,
-        "search_time_seconds": 3.7308194637298584,
+        "model_size_mb": 0.005808830261230469,
+        "training_time_seconds": 0.00862889998825267,
+        "prediction_time_ms": 5.092854000395164,
+        "training_accuracy_pct": 86.1344537815126,
+        "validation_accuracy_pct": 85.71491228070175,
+        "accuracy_gap_pct": 0.4195415008108512,
+        "search_time_seconds": 7.021808385848999,
         "model_path": "models/DecisionTree.pkl",
-        "eligible": true,
-        "status": "eligible_but_below_accuracy_tolerance"
-    },
-    "RandomForest": {
-        "best_params": {
-            "scaler_type": "minmax",
-            "n_estimators": 250,
-            "criterion": "log_loss",
-            "max_depth": 5,
-            "min_samples_split": 8,
-            "min_samples_leaf": 12,
-            "max_features": null,
-            "bootstrap": true
-        },
-        "model_size_mb": 0.3556079864501953,
-        "training_time_seconds": 0.33905059995595366,
-        "prediction_time_ms": 95.60834800009616,
-        "training_accuracy_pct": 90.27484143763213,
-        "validation_accuracy_pct": 87.73348264277715,
-        "accuracy_gap_pct": 2.541358794854986,
-        "search_time_seconds": 41.92358732223511,
-        "model_path": "models/RandomForest.pkl",
         "eligible": true,
         "selection_cost": 0.0,
         "status": "champion",
         "finalist_rank": 1
+    },
+    "RandomForest": {
+        "best_params": {
+            "scaler_type": "minmax",
+            "n_estimators": 400,
+            "criterion": "gini",
+            "max_depth": 3,
+            "min_samples_split": 18,
+            "min_samples_leaf": 13,
+            "max_features": null,
+            "bootstrap": true
+        },
+        "model_size_mb": 0.5048542022705078,
+        "training_time_seconds": 0.6853212999994867,
+        "prediction_time_ms": 71.03354200022295,
+        "training_accuracy_pct": 86.1344537815126,
+        "validation_accuracy_pct": 85.92543859649122,
+        "accuracy_gap_pct": 0.20901518502138572,
+        "search_time_seconds": 57.922372817993164,
+        "model_path": "models/RandomForest.pkl",
+        "eligible": true,
+        "selection_cost": 1.0,
+        "status": "finalist_runner_up",
+        "finalist_rank": 2
     },
     "GaussianNB": {
         "best_params": {
             "scaler_type": "minmax",
             "var_smoothing": 7.177141927992004e-06
         },
-        "model_size_mb": 0.0036249160766601562,
-        "training_time_seconds": 0.009201500040944666,
-        "prediction_time_ms": 6.883670000825077,
-        "training_accuracy_pct": 86.25792811839324,
-        "validation_accuracy_pct": 85.82082866741321,
-        "accuracy_gap_pct": 0.43709945098002834,
-        "search_time_seconds": 4.80731463432312,
+        "model_size_mb": 0.0036401748657226562,
+        "training_time_seconds": 0.007304599974304438,
+        "prediction_time_ms": 4.765411999542266,
+        "training_accuracy_pct": 80.25210084033614,
+        "validation_accuracy_pct": 79.40131578947368,
+        "accuracy_gap_pct": 0.8507850508624557,
+        "search_time_seconds": 5.031770467758179,
         "model_path": "models/GaussianNB.pkl",
         "eligible": true,
         "status": "eligible_but_below_accuracy_tolerance"
@@ -80,33 +81,35 @@
     "SVM": {
         "best_params": {
             "scaler_type": "standard",
-            "kernel": "linear",
-            "C": 47.9275249690995
+            "kernel": "poly",
+            "C": 1.6109108580169345,
+            "gamma": 0.04132677364815434,
+            "degree": 3
         },
-        "model_size_mb": 0.01583576202392578,
-        "training_time_seconds": 0.056555100018158555,
-        "prediction_time_ms": 6.13320600008592,
-        "training_accuracy_pct": 84.77801268498943,
-        "validation_accuracy_pct": 84.35162374020157,
-        "accuracy_gap_pct": 0.4263889447878597,
-        "search_time_seconds": 6.395701169967651,
+        "model_size_mb": 0.03835773468017578,
+        "training_time_seconds": 0.027546200028155,
+        "prediction_time_ms": 4.491927999770269,
+        "training_accuracy_pct": 85.08403361344537,
+        "validation_accuracy_pct": 83.19956140350877,
+        "accuracy_gap_pct": 1.8844722099366038,
+        "search_time_seconds": 14.223661184310913,
         "model_path": "models/SVM.pkl",
         "eligible": true,
         "status": "eligible_but_below_accuracy_tolerance"
     },
     "champion": {
-        "model_name": "RandomForest",
-        "best_cv_accuracy": 0.8773348264277715,
-        "display_name": "Random Forest",
+        "model_name": "DecisionTree",
+        "best_cv_accuracy": 0.8571491228070175,
+        "display_name": "Decision Tree",
         "criteria": {
-            "model_size_mb": 0.3556079864501953,
-            "training_time_seconds": 0.33905059995595366,
-            "prediction_time_ms": 95.60834800009616,
-            "training_accuracy_pct": 90.27484143763213,
-            "validation_accuracy_pct": 87.73348264277715,
-            "accuracy_gap_pct": 2.541358794854986
+            "model_size_mb": 0.005808830261230469,
+            "training_time_seconds": 0.00862889998825267,
+            "prediction_time_ms": 5.092854000395164,
+            "training_accuracy_pct": 86.1344537815126,
+            "validation_accuracy_pct": 85.71491228070175,
+            "accuracy_gap_pct": 0.4195415008108512
         },
-        "explanation": "Random Forest selected: passed gap rule (< 5.0%); 1 finalist(s) within 1.0 pp of best validation accuracy (87.73%); lowest weighted size/train-time/predict-time cost."
+        "explanation": "Decision Tree selected: passed gap rule (< 5.0%); 2 finalist(s) within 1.0 pp of best validation accuracy (85.93%); lowest weighted size/train-time/predict-time cost."
     },
     "champion_model_path": "models/model.pkl",
     "selection_policy": {
@@ -119,6 +122,7 @@
         },
         "fallback_used": false,
         "finalist_ranking": [
+            "DecisionTree",
             "RandomForest"
         ],
         "selection_data": "training data only (CV validation); test set untouched"

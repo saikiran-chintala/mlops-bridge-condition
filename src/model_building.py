@@ -83,7 +83,6 @@ def suggest_params(model_name, trial):
         params = {
             "penalty": trial.suggest_categorical("penalty", ["l1", "l2"]),
             "C": trial.suggest_float("C", 1e-3, 1e2, log=True),
-            "class_weight": trial.suggest_categorical("class_weight", [None, "balanced"]),
         }
     elif model_name == "DecisionTree":
         params = {
@@ -137,15 +136,23 @@ def build_pipeline(model_name, params, scaler_type):
     )
 
     if model_name == "LogisticRegression":
-        estimator = LogisticRegression(**params, solver="liblinear", max_iter=1000)
+        estimator = LogisticRegression(
+            **params, class_weight="balanced", solver="liblinear", max_iter=1000
+        )
     elif model_name == "DecisionTree":
-        estimator = DecisionTreeClassifier(**params, random_state=42)
+        estimator = DecisionTreeClassifier(
+            **params, class_weight="balanced", random_state=42
+        )
     elif model_name == "RandomForest":
-        estimator = RandomForestClassifier(**params, random_state=42, n_jobs=-1)
+        estimator = RandomForestClassifier(
+            **params, class_weight="balanced", random_state=42, n_jobs=-1
+        )
     elif model_name == "GaussianNB":
-        estimator = GaussianNB(**params)
+        estimator = GaussianNB(**params, priors=[0.5, 0.5])
     elif model_name == "SVM":
-        estimator = SVC(**params, probability=True, random_state=42)
+        estimator = SVC(
+            **params, class_weight="balanced", probability=True, random_state=42
+        )
     else:
         raise ValueError(f"Unknown model: {model_name}")
 
